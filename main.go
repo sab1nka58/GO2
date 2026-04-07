@@ -3,38 +3,70 @@ package main
 import "fmt"
 
 func main() {
-	var e float64
+	var a int = 258
+	var b int8 = 127
+	c := 2_005_568_810
+	var d string = "Hello, Alif"
+	var e bool = true
+	var f uint = 1_00_000_000
+	var flo float64 = 10.25
 
-	fmt.Print("Введите сумму в EUR: ")
-	fmt.Scanln(&e)
+	println(a, b, c, d, e, f, flo)
 
-	eur := 14079.98
+	//Задание 2: Операторы
+	//Объяви два числа и выполни все 5 операций: + - * / %
+	var num1 int8
+	var num2 int8
+	var answer int8
+	var operations string
+	var result bool
 
-	uzs := e * eur
+	fmt.Println("Введите num1=")
+	fmt.Scan(&num1)
 
-	fmt.Println("Сумма в UZS:", uzs)
+	fmt.Println("Введите num2=")
+	fmt.Scan(&num2)
 
-	//  ДОП ЗАДАНИЕ
+	fmt.Println("Введите команду '+' '-' '*' '/' '%'")
+	fmt.Scan(&operations)
 
-	var c float64
-	fmt.Print("Введите сумму ")
-	fmt.Scanln(&c)
-	var cur string
-	fmt.Print("Введите Валюту: USD/EUR/RUB ")
-	fmt.Scanln(&cur)
+	switch operations {
+	case "+":
+		answer = num1 + num2
+	case "-":
+		answer = num1 - num2
+	case "*":
+		answer = num1 * num2
+	case "/":
+		answer = num1 / num2
+	case "%":
+		answer = num1 % num2
 
-	var uzc float64
-
-	if cur == "USD" || cur == "usd" {
-		uzc = c * 12142.10
-	} else if cur == "EUR" || cur == "eur" {
-		uzc = c * 14079.98
-	} else if cur == "RUB" || cur == "rub" {
-		uzc = c * 150.53
-	} else {
-		fmt.Println("Неизвестная валюта")
-		return
 	}
-	fmt.Printf("Сумма в UZS: %.2f\n", uzc)
 
+	println(answer)
+	//	Сравни их используя все 6 операторов: == != < > <= >=
+	// Сохрани результат сравнения в переменную типа bool и выведи её
+	var com string
+
+	fmt.Println("Введите команду\n eq-'num1 == num2'\n neq-'num1 != num2'\n less-'num1 < num2'\n greater-'num1 > num2'\n le-'num1 <= num2'\n ge-'num1 меньше равен ли num2'\n")
+
+	fmt.Scan(&com)
+
+	switch com {
+	case "eq":
+		result = num1 == num2
+	case "neq":
+		result = num1 != num2
+	case "less":
+		result = num1 < num2
+	case "greater":
+		result = num1 > num2
+	case "ge":
+		result = num1 >= num2
+	case "le":
+		result = num1 <= num2
+	}
+
+	fmt.Println(result)
 }
